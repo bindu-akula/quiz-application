@@ -1,0 +1,1273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Quiz Application</title>
+    <link rel="stylesheet" href="admin.css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="admin-container">
+
+        <aside class="sidebar">
+            <h2>Quiz Admin</h2>
+
+			<nav>
+			    <a href="#" id="dashboardLink" class="active">Dashboard</a>
+			    <a href="#" id="subjectsLink">Manage Subjects</a>
+			    <a href="#" id="examsLink">Manage Exams</a>
+			    <a href="#" id="questionsLink">Manage Questions</a>
+			    <a href="#" id="resultsLink">Student Results</a>
+			</nav>
+        </aside>
+
+        <main class="main-content">
+
+			<header>
+			    <h1>Admin Dashboard</h1>
+
+			    <div class="admin-header-actions">
+			        <p>Welcome, Admin!</p>
+			        <button type="button" id="adminLogoutBtn">Logout</button>
+			    </div>
+			</header>
+
+			<section id="dashboardSection">
+			    <div class="dashboard-cards">
+
+                <div class="card">
+                    <h3>Total Subjects</h3>
+                    <p id="subjectCount">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Exams</h3>
+                    <p id="examCount">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Questions</h3>
+                    <p id="questionCount">0</p>
+                </div>
+				
+				<div class="card">
+				    <h3>Total Students</h3>
+				    <p id="studentCount">0</p>
+				</div>
+			</div>
+	
+
+			<!-- RECENT EXAM ACTIVITY -->
+			<section class="recent-activity" id="recentActivitySection">
+
+			    <h2>Recent Exam Activity</h2>
+			    <p>Latest student examination submissions.</p>
+
+			    <div class="table-container">
+			        <table>
+			            <thead>
+			                <tr>
+			                    <th>Student Name</th>
+			                    <th>Subject</th>
+			                    <th>Score</th>
+			                    <th>Result</th>
+			                    <th>Submitted At</th>
+			                </tr>
+			            </thead>
+
+			            <tbody id="recentActivityTableBody">
+			                <tr>
+			                    <td colspan="5">Loading recent activity...</td>
+			                </tr>
+			            </tbody>
+			        </table>
+			    </div>
+
+			</section>
+			
+			</section>
+	
+			<section class="admin-content" id="subjectsSection">
+				<h2>Manage Subjects</h2>
+
+				<form id="subjectForm">
+
+				    <label for="subjectName">Subject Name</label>
+
+				    <input
+				        type="text"
+				        id="subjectName"
+				        placeholder="Enter subject name"
+				        required
+				    >
+
+				    <button type="submit">Add Subject</button>
+
+				</form>
+
+				<p id="subjectMessage"></p>
+
+				<h3>Available Subjects</h3>
+
+				<ul id="subjectList"></ul>
+			    <p>Subject management form will be added here.</p>
+			</section>
+
+			<section class="admin-content" id="examsSection">
+
+			    <h2>Manage Exams</h2>
+
+			    <form id="examForm">
+
+			        <label for="examSubject">Select Subject</label>
+			        <select id="examSubject" required>
+			            <option value="">Select Subject</option>
+			        </select>
+
+			        <br><br>
+
+			        <label for="durationMinutes">Duration (Minutes)</label>
+			        <input
+			            type="number"
+			            id="durationMinutes"
+			            placeholder="Enter duration"
+			            min="1"
+						max="180"
+			            required
+			        >
+
+			        <br><br>
+
+			        <label for="totalQuestions">Total Questions</label>
+			        <input
+			            type="number"
+			            id="totalQuestions"
+			            placeholder="Enter total questions"
+			            min="1"
+						max="100"
+			            required
+			        >
+
+			        <br><br>
+
+					<button type="submit" id="examSubmitBtn">Create Exam</button>
+					<button type="button" id="cancelExamEditBtn" style="display: none;">
+					    Cancel Edit
+					</button>
+			    </form>
+
+			    <p id="examMessage"></p>
+
+			    <h3>Available Exams</h3>
+
+			    <ul id="examList"></ul>
+
+			 </section>
+			
+
+			<section class="admin-content" id="questionsSection">
+			    <h2>Manage Questions</h2>
+
+			    <form id="questionForm">
+
+			        <label for="questionSubject">Select Subject</label>
+			        <select id="questionSubject" required>
+			            <option value="">Select Subject</option>
+			        </select>
+
+			        <br><br>
+
+			        <label for="questionText">Question</label>
+			        <textarea
+			            id="questionText"
+			            placeholder="Enter your question"
+			            required>
+			        </textarea>
+
+			        <br><br>
+
+			        <label for="optionA">Option A</label>
+			        <input type="text" id="optionA" required>
+
+			        <br><br>
+
+			        <label for="optionB">Option B</label>
+			        <input type="text" id="optionB" required>
+
+			        <br><br>
+
+			        <label for="optionC">Option C</label>
+			        <input type="text" id="optionC" required>
+
+			        <br><br>
+
+			        <label for="optionD">Option D</label>
+			        <input type="text" id="optionD" required>
+
+			        <br><br>
+
+			        <label for="correctAnswer">Correct Answer</label>
+			        <select id="correctAnswer" required>
+			            <option value="">Select Correct Answer</option>
+			            <option value="A">Option A</option>
+			            <option value="B">Option B</option>
+			            <option value="C">Option C</option>
+			            <option value="D">Option D</option>
+			        </select>
+
+			        <br><br>
+
+			        <button type="submit">Add Question</button>
+
+			    </form>
+
+			    <p id="questionMessage"></p>
+
+			    <h3>Available Questions</h3>
+			    <ul id="questionList"></ul>
+			</section>
+
+				
+			<section class="admin-content" id="studentResultsSection">
+
+			    <h2>Student Exam Results</h2>
+
+			    <button type="button" onclick="loadStudentResults()">
+			        Refresh Results
+			    </button>
+
+			    <p id="resultsMessage"></p>
+
+			    <table>
+			        <thead>
+			            <tr>
+			                <th>Attempt ID</th>
+			                <th>Student Name</th>
+			                <th>Email</th>
+			                <th>Subject</th>
+			                <th>Score</th>
+			                <th>Total Questions</th>
+			                <th>Percentage</th>
+			                <th>Result</th>
+			                <th>Status</th>
+			                <th>Submitted At</th>
+			            </tr>
+			        </thead>
+
+			        <tbody id="resultsTableBody">
+			            <tr>
+			                <td colspan="10">Click Refresh Results to load results.</td>
+			            </tr>
+			        </tbody>
+			    </table>
+
+			</section>
+			
+        </main>
+
+    </div>
+
+	<script>
+
+
+		async function loadDashboard() {
+		    try {
+		        // Fetch subjects
+		        const subjectResponse = await fetch("/api/subjects");
+		        if (!subjectResponse.ok) {
+		            throw new Error("Unable to fetch subjects");
+		        }
+		        const subjects = await subjectResponse.json();
+		        document.getElementById("subjectCount").textContent =
+		            subjects.length;
+
+		        // Fetch exams
+		        const examResponse = await fetch("/exams");
+		        if (!examResponse.ok) {
+		            throw new Error("Unable to fetch exams");
+		        }
+		        const exams = await examResponse.json();
+		        document.getElementById("examCount").textContent =
+		            exams.length;
+
+		        // Fetch questions
+		        const questionResponse = await fetch("/questions");
+		        if (!questionResponse.ok) {
+		            throw new Error("Unable to fetch questions");
+		        }
+		        const questions = await questionResponse.json();
+		        document.getElementById("questionCount").textContent =
+		            questions.length;
+
+		        // Fetch registered students
+		        const studentResponse = await fetch("/students");
+		        if (!studentResponse.ok) {
+		            throw new Error("Unable to fetch students");
+		        }
+		        const students = await studentResponse.json();
+		        document.getElementById("studentCount").textContent =
+		            students.length;
+
+		    } catch (error) {
+		        console.error("Dashboard error:", error);
+		    }
+		}
+		async function getCsrfHeaders() {
+
+		    // Request a CSRF token
+		    await fetch("/csrf");
+
+		    // Read the CSRF cookie
+		    const cookie = document.cookie
+		        .split("; ")
+		        .find(row => row.startsWith("XSRF-TOKEN="));
+
+		    const csrfToken = cookie
+		        ? decodeURIComponent(cookie.split("=")[1])
+		        : null;
+
+		    if (!csrfToken) {
+		        throw new Error("Unable to obtain CSRF token.");
+		    }
+
+		    return {
+		        "X-XSRF-TOKEN": csrfToken
+		    };
+		}
+		loadDashboard();
+		
+		
+		// ADD NEW SUBJECT
+
+		// ADD NEW SUBJECT
+		document.getElementById("subjectForm").addEventListener("submit", async function(event) {
+
+		    event.preventDefault();
+
+		    const subjectName = document.getElementById("subjectName").value.trim();
+		    const message = document.getElementById("subjectMessage");
+			
+			const submitButton = document.querySelector(
+			    "#subjectForm button[type='submit']"
+			);
+
+			submitButton.disabled = true;
+			submitButton.textContent = "Adding...";
+			
+			
+		    if (!subjectName) {
+		        message.textContent = "Please enter a subject name.";
+		        message.style.color = "red";
+		        return;
+		    }
+
+		    try {
+		        const csrfHeaders = await getCsrfHeaders();
+
+		        const response = await fetch("/api/subjects", {
+		            method: "POST",
+		            headers: {
+		                "Content-Type": "application/json",
+		                ...csrfHeaders
+		            },
+		            body: JSON.stringify({
+		                name: subjectName
+		            })
+		        });
+
+		        if (!response.ok) {
+		            throw new Error(await response.text());
+		        }
+
+		        message.textContent = "Subject added successfully!";
+		        message.style.color = "green";
+
+		        document.getElementById("subjectForm").reset();
+
+		        await loadSubjects();
+		        await loadExamSubjects();
+		        await loadQuestionSubjects();
+		        await loadDashboard();
+
+		    } 
+			catch (error) {
+		        message.textContent = "Unable to add subject: " + error.message;
+		        message.style.color = "red";
+		    }
+			
+			finally {
+			    submitButton.disabled = false;
+			    submitButton.textContent = "Add Subject";
+			}
+		});
+ 	
+		// Load and display all subjects
+		async function loadSubjects() {
+		    try {
+		        const response = await fetch("/api/subjects");
+
+		        if (!response.ok) {
+		            throw new Error("Unable to load subjects");
+		        }
+
+		        const subjects = await response.json();
+
+		        const subjectList = document.getElementById("subjectList");
+		        subjectList.innerHTML = "";
+
+		        subjects.forEach(subject => {
+		            const li = document.createElement("li");
+					li.textContent = subject.name + " (ID: " + subject.id + ") ";
+
+					const deleteButton = document.createElement("button");
+					deleteButton.textContent = "Delete";
+
+					deleteButton.onclick = function() {
+					    deleteSubject(subject.id, deleteButton);
+					};
+
+					li.appendChild(deleteButton);
+					subjectList.appendChild(li);
+		        });
+
+		    } catch (error) {
+		        console.error("Subject loading error:", error);
+		    }
+		}
+		
+			
+		async function deleteSubject(subjectId, deleteButton) {
+
+		    const confirmDelete = window.confirm(
+		        "Are you sure you want to delete this subject?"
+		    );
+
+		    if (!confirmDelete) {
+		        return;
+		    }
+			
+			deleteButton.disabled = true;
+			deleteButton.textContent = "Deleting...";
+			
+		    try {
+		        const csrfHeaders = await getCsrfHeaders();
+
+		        const response = await fetch(`/api/subjects/${subjectId}`, {
+		            method: "DELETE",
+		            headers: csrfHeaders
+		        });
+
+		        if (!response.ok) {
+		            throw new Error(await response.text());
+		        }
+
+		        document.getElementById("subjectMessage").textContent =
+		            "Subject deleted successfully!";
+
+		        document.getElementById("subjectMessage").style.color = "green";
+
+		        await loadSubjects();
+		        await loadExamSubjects();
+		        await loadQuestionSubjects();
+		        await loadDashboard();
+
+		    } 		
+			catch (error) {
+			    console.error("Delete subject error:", error);
+
+			    const message = document.getElementById("subjectMessage");
+				
+				
+				
+				
+			    message.textContent =
+			        "Unable to delete subject. Please delete its associated questions and exams first.";
+
+			    message.style.color = "red";
+			}
+			
+			finally {
+			    deleteButton.disabled = false;
+			    deleteButton.textContent = "Delete";
+			}
+			
+		}
+		
+		// Load and display all exams
+		async function loadExams() {
+		    try {
+		        const response = await fetch("/exams");
+
+		        if (!response.ok) {
+		            throw new Error("Unable to load exams");
+		        }
+
+		        const exams = await response.json();
+		        const examList = document.getElementById("examList");
+
+		        examList.innerHTML = "";
+
+		        exams.forEach(exam => {
+		            const li = document.createElement("li");
+
+					li.textContent =
+					    `${exam.subject.name} - Exam ID: ${exam.id} - Duration: ${exam.durationMinutes} minutes - Questions: ${exam.totalQuestions} `;
+
+					const editButton = document.createElement("button");
+					editButton.textContent = "Edit";
+
+					editButton.onclick = function() {
+					    editExam(exam);
+					};
+				
+						
+					li.appendChild(editButton);
+
+					const deleteButton = document.createElement("button");
+					deleteButton.textContent = "Delete";
+
+					deleteButton.onclick = function() {
+					    deleteExam(exam.id, deleteButton);
+					};
+
+					li.appendChild(deleteButton);
+					
+					examList.appendChild(li);
+		        });
+
+		    } catch (error) {
+		        console.error("Exam loading error:", error);
+		    }
+		}
+		
+		
+		
+		function editExam(exam) {
+		    editingExamId = exam.id;
+
+		    document.getElementById("examSubject").value = exam.subject.id;
+		    document.getElementById("durationMinutes").value = exam.durationMinutes;
+		    document.getElementById("totalQuestions").value = exam.totalQuestions;
+
+		    document.getElementById("examSubmitBtn").textContent = "Update Exam";
+		    document.getElementById("cancelExamEditBtn").style.display = "inline-block";
+
+		    document.getElementById("examMessage").textContent =
+		        "Editing Exam ID: " + exam.id;
+
+		    document.getElementById("examMessage").style.color = "blue";
+
+		    document.getElementById("examsSection").scrollIntoView({
+		        behavior: "smooth"
+		    });
+		}
+		
+		async function deleteExam(examId, deleteButton) {
+
+		    if (!confirm("Are you sure you want to delete this exam?")) {
+		        return;
+		    }
+			
+			deleteButton.disabled = true;
+			deleteButton.textContent = "Deleting...";
+			
+		    try {
+		        const csrfHeaders = await getCsrfHeaders();
+
+		        const response = await fetch(`/exams/${examId}`, {
+		            method: "DELETE",
+		            headers: {
+		                ...csrfHeaders
+		            }
+		        });
+
+		        if (!response.ok) {
+		            throw new Error(await response.text());
+		        }
+
+		        document.getElementById("examMessage").textContent =
+		            "Exam deleted successfully!";
+
+		        document.getElementById("examMessage").style.color = "green";
+
+		        await loadExams();
+		        await loadDashboard();
+
+		    } 		
+				catch (error) {
+			    console.error("Delete exam error:", error);
+
+			    const message = document.getElementById("examMessage");
+
+			    message.textContent = error.message
+			        ? "Unable to delete exam: " + error.message
+			        : "Unable to delete exam. Please try again.";
+
+			    message.style.color = "red";
+			}
+			finally {
+			    deleteButton.disabled = false;
+			    deleteButton.textContent = "Delete";
+			}
+		}
+		
+		
+		
+		document.getElementById("cancelExamEditBtn").addEventListener("click", function() {
+		    editingExamId = null;
+
+		    document.getElementById("examForm").reset();
+
+		    document.getElementById("examSubmitBtn").textContent = "Create Exam";
+		    this.style.display = "none";
+
+		    document.getElementById("examMessage").textContent = "";
+		});
+		
+		// Load exams when the page opens
+		
+
+			document.getElementById("examForm").addEventListener("submit", async function(event) {
+
+			    event.preventDefault();
+
+			    const subjectId = document.getElementById("examSubject").value;
+			    const durationMinutes = Number(document.getElementById("durationMinutes").value);
+			    const totalQuestions = Number(document.getElementById("totalQuestions").value);
+			    const message = document.getElementById("examMessage");
+				
+				if (!subjectId) {
+				    message.textContent = "Please select a subject.";
+				    message.style.color = "red";
+				    return;
+				}
+
+				if (!Number.isInteger(durationMinutes) || durationMinutes < 1 || durationMinutes > 180) {
+				    message.textContent = "Duration must be between 1 and 180 minutes.";
+				    message.style.color = "red";
+				    return;
+				}
+
+				if (!Number.isInteger(totalQuestions) || totalQuestions < 1 || totalQuestions > 100) {
+				    message.textContent = "Total questions must be between 1 and 100.";
+				    message.style.color = "red";
+				    return;
+				}
+
+				const isEditing = editingExamId !== null;
+				const submitButton = document.getElementById("examSubmitBtn");
+
+				submitButton.disabled = true;
+				submitButton.textContent = isEditing ? "Updating..." : "Creating...";
+
+			    const url = isEditing
+			        ? `/exams/${editingExamId}?subjectId=${subjectId}`
+			        : `/exams?subjectId=${subjectId}`;
+
+			    try {
+			        const csrfHeaders = await getCsrfHeaders();
+
+			        const response = await fetch(url, {
+			            method: isEditing ? "PUT" : "POST",
+			            headers: {
+			                "Content-Type": "application/json",
+			                ...csrfHeaders
+			            },
+			            body: JSON.stringify({
+			                durationMinutes: durationMinutes,
+			                totalQuestions: totalQuestions
+			            })
+			        });
+
+			        if (!response.ok) {
+			            throw new Error(await response.text());
+			        }
+
+			        message.textContent = isEditing
+			            ? "Exam updated successfully!"
+			            : "Exam created successfully!";
+
+			        message.style.color = "green";
+
+			        editingExamId = null;
+
+			        document.getElementById("examForm").reset();
+			        document.getElementById("examSubmitBtn").textContent = "Create Exam";
+			        document.getElementById("cancelExamEditBtn").style.display = "none";
+
+			        await loadExams();
+			        await loadDashboard();
+
+			    } catch (error) {
+			        message.textContent = "Unable to save exam: " + error.message;
+			        message.style.color = "red";
+			    }
+				
+				finally {
+				    submitButton.disabled = false;
+				    submitButton.textContent = editingExamId !== null
+				        ? "Update Exam"
+				        : "Create Exam";
+				}
+			});
+
+		       
+
+		async function loadExamSubjects() {
+		    try {
+		        const response = await fetch("/api/subjects");
+
+		        if (!response.ok) {
+		            throw new Error("Unable to load subjects");
+		        }
+
+		        const subjects = await response.json();
+
+		        const dropdown = document.getElementById("examSubject");
+
+		        dropdown.innerHTML = '<option value="">Select Subject</option>';
+
+		        subjects.forEach(subject => {
+		            const option = document.createElement("option");
+
+		            option.value = subject.id;
+		            option.textContent = subject.name;
+
+		            dropdown.appendChild(option);
+		        });
+
+		    } catch (error) {
+		        console.error("Exam subject loading error:", error);
+		    }
+		}
+
+		
+
+
+		async function loadQuestionSubjects() {
+		    try {
+		        const response = await fetch("/api/subjects");
+
+		        if (!response.ok) {
+		            throw new Error("Unable to load subjects");
+		        }
+
+		        const subjects = await response.json();
+
+		        const dropdown = document.getElementById("questionSubject");
+
+		        dropdown.innerHTML = '<option value="">Select Subject</option>';
+
+		        subjects.forEach(subject => {
+		            const option = document.createElement("option");
+
+		            option.value = subject.id;
+		            option.textContent = subject.name;
+
+		            dropdown.appendChild(option);
+		        });
+
+		    } catch (error) {
+		        console.error("Question subject loading error:", error);
+		    }
+		}
+
+		loadQuestionSubjects();
+		loadExamSubjects();
+		loadExams();
+
+		let editingQuestionId = null;
+		let editingExamId = null;
+		
+
+
+		document.getElementById("questionForm").addEventListener("submit", async function(event) {
+		    event.preventDefault();
+
+		    const subjectId = document.getElementById("questionSubject").value;
+
+		    const question = document.getElementById("questionText").value.trim();
+		    const optionA = document.getElementById("optionA").value.trim();
+		    const optionB = document.getElementById("optionB").value.trim();
+		    const optionC = document.getElementById("optionC").value.trim();
+		    const optionD = document.getElementById("optionD").value.trim();
+
+		    const correctOption = document.getElementById("correctAnswer").value;
+
+		    const options = {
+		        A: optionA,
+		        B: optionB,
+		        C: optionC,
+		        D: optionD
+		    };
+
+		    const correctAnswer = options[correctOption];
+		    const message = document.getElementById("questionMessage");
+			
+			// Validate question form
+
+			if (!subjectId) {
+			    message.textContent = "Please select a subject.";
+			    message.style.color = "red";
+			    return;
+			}
+
+			if (!question) {
+			    message.textContent = "Please enter a question.";
+			    message.style.color = "red";
+			    return;
+			}
+
+			if (!optionA || !optionB || !optionC || !optionD) {
+			    message.textContent = "Please fill in all four options.";
+			    message.style.color = "red";
+			    return;
+			}
+
+			if (!correctOption) {
+			    message.textContent = "Please select the correct answer.";
+			    message.style.color = "red";
+			    return;
+			}
+			
+			
+		    const isEditing = editingQuestionId !== null;
+			
+			const submitButton = document.querySelector(
+			    "#questionForm button[type='submit']"
+			);
+
+			submitButton.disabled = true;
+			submitButton.textContent = isEditing ? "Updating..." : "Adding...";
+			
+
+		    const url = isEditing
+		        ? `/questions/${editingQuestionId}`
+		        : `/questions?subjectId=${subjectId}`;
+
+		    try {
+		        const response = await fetch(url, {
+		            method: isEditing ? "PUT" : "POST",
+					headers: {
+					    "Content-Type": "application/json",
+					    ...(await getCsrfHeaders())
+					},
+		            body: JSON.stringify({
+		                question: question,
+		                optionA: optionA,
+		                optionB: optionB,
+		                optionC: optionC,
+		                optionD: optionD,
+		                correctAnswer: correctAnswer
+		            })
+		        });
+
+		        if (!response.ok) {
+		            throw new Error(await response.text());
+		        }
+
+		        message.textContent = isEditing
+		            ? "Question updated successfully!"
+		            : "Question added successfully!";
+
+		        message.style.color = "green";
+
+		        editingQuestionId = null;
+
+		        document.getElementById("questionForm").reset();
+
+		        document.getElementById("questionSubject").value = subjectId;
+
+		        await loadQuestions();
+		        await loadDashboard();
+
+		    } catch (error) {
+		        message.textContent = "Unable to save question: " + error.message;
+		        message.style.color = "red";
+		    }
+			finally {
+			    submitButton.disabled = false;
+			    submitButton.textContent = editingQuestionId !== null
+			        ? "Update Question"
+			        : "Add Question";
+			}
+			
+		});
+
+
+		async function loadQuestions() {
+			
+			
+		    const subjectId = document.getElementById("questionSubject").value;
+			
+
+		    const questionList = document.getElementById("questionList");
+
+		    questionList.innerHTML = "";
+
+		    if (!subjectId) {
+		        questionList.textContent = "Please select a subject to view questions.";
+		        return;
+		    }
+
+		    try {
+		        const response = await fetch(`/questions/subject/${subjectId}`);
+
+		        if (!response.ok) {
+		            throw new Error("Unable to load questions");
+		        }
+
+		        const questions = await response.json();
+
+		        if (questions.length === 0) {
+		            questionList.textContent = "No questions available for this subject.";
+		            return;
+		        }
+
+		        questions.forEach((question, index) => {
+
+					const li = document.createElement("li");
+
+					li.textContent = `${index + 1}. ${question.question} `;
+
+					const editButton = document.createElement("button");
+
+					editButton.textContent = "Edit";
+
+					editButton.onclick = function() {
+					    editQuestion(question);
+					};
+
+					li.appendChild(editButton);
+					questionList.appendChild(li);
+					
+					const deleteButton = document.createElement("button");
+
+					deleteButton.textContent = "Delete";
+
+					deleteButton.onclick = function() {
+					    deleteQuestion(question.id, deleteButton);
+					};
+
+					li.appendChild(deleteButton);
+
+		        });
+
+		    } catch (error) {
+		        console.error("Question loading error:", error);
+		        questionList.textContent = "Unable to load questions.";
+		    }
+		}
+		
+
+		async function deleteQuestion(questionId, deleteButton) {
+
+		    const confirmDelete = window.confirm(
+		        "Are you sure you want to delete this question?"
+		    );
+
+		    if (!confirmDelete) {
+		        return;
+		    }
+			deleteButton.disabled = true;
+			deleteButton.textContent = "Deleting...";
+
+		    try {
+				const csrfHeaders = await getCsrfHeaders();
+
+				const response = await fetch(`/questions/${questionId}`, {
+				    method: "DELETE",
+				    headers: csrfHeaders
+				});
+
+		        if (!response.ok) {
+		            throw new Error(await response.text());
+		        }
+
+		        document.getElementById("questionMessage").textContent =
+		            "Question deleted successfully!";
+
+		        document.getElementById("questionMessage").style.color = "green";
+
+		        await loadQuestions();
+		        await loadDashboard();
+
+		    }
+			catch (error) {
+			    console.error("Delete question error:", error);
+
+			    const message = document.getElementById("questionMessage");
+
+			    message.textContent =
+			        "Unable to delete question. Please try again.";
+
+			    message.style.color = "red";
+			}
+			
+			finally {
+			    deleteButton.disabled = false;
+			    deleteButton.textContent = "Delete";
+			}
+			
+		}
+
+		document.getElementById("questionSubject").addEventListener("change", loadQuestions);
+		// Load subjects when the page opens
+		loadSubjects();
+
+		function editQuestion(question) {
+			
+			editingQuestionId = question.id;
+			
+		    document.getElementById("questionSubject").value =
+		        question.subject.id;
+
+		    document.getElementById("questionText").value =
+		        question.question;
+
+		    document.getElementById("optionA").value =
+		        question.optionA;
+
+		    document.getElementById("optionB").value =
+		        question.optionB;
+
+		    document.getElementById("optionC").value =
+		        question.optionC;
+
+		    document.getElementById("optionD").value =
+		        question.optionD;
+
+		    const options = {
+		        A: question.optionA,
+		        B: question.optionB,
+		        C: question.optionC,
+		        D: question.optionD
+		    };
+
+		    const correctOption = Object.keys(options).find(
+		        key => options[key] === question.correctAnswer
+		    );
+
+		    document.getElementById("correctAnswer").value =
+		        correctOption || "";
+
+		    document.getElementById("questionMessage").textContent =
+		        "Editing Question ID: " + question.id;
+
+		    window.scrollTo({
+		        top: document.getElementById("questionForm").offsetTop,
+		        behavior: "smooth"
+		    });
+		}
+
+		async function loadStudentResults() {
+
+		    const tableBody = document.getElementById("resultsTableBody");
+		    const message = document.getElementById("resultsMessage");
+
+		    tableBody.innerHTML = "";
+
+		    try {
+
+		        const response = await fetch("/exam-attempts/admin/results");
+
+		        if (!response.ok) {
+		            throw new Error("Unable to fetch student results");
+		        }
+
+		        const results = await response.json();
+
+		        if (results.length === 0) {
+		            tableBody.innerHTML =
+		                '<tr><td colspan="10">No exam results available.</td></tr>';
+		            return;
+		        }
+
+		        results.forEach(result => {
+
+		            const row = document.createElement("tr");
+
+		            row.innerHTML = `
+		                <td>${result.attemptId}</td>
+		                <td>${result.studentName}</td>
+		                <td>${result.studentEmail}</td>
+		                <td>${result.subjectName}</td>
+		                <td>${result.score}</td>
+		                <td>${result.totalQuestions}</td>
+		                <td>${result.percentage.toFixed(2)}%</td>
+						<td>
+						    <span class="${result.result === 'PASS' ? 'result-pass' : 'result-fail'}">
+						        ${result.result}
+						    </span>
+						</td>
+		                <td>${result.status}</td>
+		                <td>${new Date(result.submittedAt).toLocaleString()}</td>
+		            `;
+
+		            tableBody.appendChild(row);
+
+		        });
+
+		        message.textContent = "Student results loaded successfully!";
+		        message.style.color = "green";
+
+		    } catch (error) {
+
+		        message.textContent = error.message;
+		        message.style.color = "red";
+
+		        console.error("Results loading error:", error);
+		    }
+		}
+		
+		async function loadRecentActivity() {
+		    const tableBody = document.getElementById("recentActivityTableBody");
+
+		    if (!tableBody) return;
+
+		    try {
+		        const response = await fetch("/exam-attempts/admin/results");
+
+		        if (!response.ok) {
+		            throw new Error("Failed to load recent activity");
+		        }
+
+		        const results = await response.json();
+
+		        const recentResults = results
+		            .filter(result => result.status === "SUBMITTED")
+		            .sort((a, b) =>
+		                new Date(b.submittedAt) - new Date(a.submittedAt)
+		            )
+		            .slice(0, 5);
+
+		        tableBody.innerHTML = "";
+
+		        if (recentResults.length === 0) {
+		            tableBody.innerHTML =
+		                `<tr><td colspan="6">No recent exam activity found.</td></tr>`;
+		            return;
+		        }
+
+		        recentResults.forEach(result => {
+		            const row = document.createElement("tr");
+
+		            const values = [
+		                result.studentName,
+		                result.subjectName,
+		                `${result.score}/${result.totalQuestions}`,
+		                `${Number(result.percentage).toFixed(2)}%`,
+		                result.result,
+		                result.submittedAt
+		                    ? new Date(result.submittedAt).toLocaleString()
+		                    : "-"
+		            ];
+
+		            values.forEach(value => {
+		                const cell = document.createElement("td");
+		                cell.textContent = value ?? "-";
+		                row.appendChild(cell);
+		            });
+
+		            tableBody.appendChild(row);
+		        });
+
+		    } catch (error) {
+		        console.error("Recent activity error:", error);
+		        tableBody.innerHTML =
+		            `<tr><td colspan="6">Unable to load recent activity.</td></tr>`;
+		    }
+		}
+		// ADMIN DASHBOARD SIDEBAR NAVIGATION
+
+		const sections = {
+		    dashboardLink: "dashboardSection",
+		    subjectsLink: "subjectsSection",
+		    examsLink: "examsSection",
+		    questionsLink: "questionsSection",
+		    resultsLink: "studentResultsSection"
+		};
+
+		function showSection(selectedLinkId) {
+
+		    // Hide all five sections
+		    Object.values(sections).forEach(sectionId => {
+		        document.getElementById(sectionId).style.display = "none";
+		    });
+
+		    // Show the selected section
+		    const selectedSectionId = sections[selectedLinkId];
+
+		    document.getElementById(selectedSectionId).style.display = "block";
+
+		    // Remove active class from all sidebar links
+		    Object.keys(sections).forEach(linkId => {
+		        document.getElementById(linkId).classList.remove("active");
+		    });
+
+		    // Highlight the selected sidebar link
+		    document.getElementById(selectedLinkId).classList.add("active");
+
+		    // Load student results when that section is opened
+		    if (selectedLinkId === "resultsLink") {
+		        loadStudentResults();
+		    }
+			if (selectedLinkId === "dashboardLink") {
+			    loadRecentActivity();
+			}
+		}
+
+		// Add click events to sidebar links
+		Object.keys(sections).forEach(linkId => {
+
+		    document.getElementById(linkId).addEventListener("click", function(event) {
+
+		        event.preventDefault();
+
+		        showSection(linkId);
+
+		    });
+
+		});
+
+		
+		// ADMIN LOGOUT
+		document.getElementById("adminLogoutBtn").addEventListener("click", async function() {
+
+		    try {
+				const csrfHeaders = await getCsrfHeaders();
+
+				const response = await fetch("/students/logout", {
+				    method: "POST",
+				    headers: csrfHeaders
+				});
+
+		        if (!response.ok) {
+		            throw new Error("Logout failed");
+		        }
+
+		        alert("Admin logged out successfully!");
+
+		        window.location.href = "/welcome.html";
+
+		    } catch (error) {
+		        console.error("Admin logout error:", error);
+		        alert("Unable to logout. Please try again.");
+		    }
+
+		});
+		
+		
+		
+		// Show Dashboard by default when the page opens
+		showSection("dashboardLink");
+
+	</script>
+
+</body>
+</html>

@@ -1,0 +1,246 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Application</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Login Page -->
+
+	<!-- Login Page -->
+	<div id="loginPage">
+
+	    <div class="login-card">
+
+	        <div class="login-logo">🎓</div>
+
+	        <h1>QUIZ PORTAL</h1>
+
+	        <p class="login-subtitle">ONLINE EXAMINATION SYSTEM</p>
+
+	        <div class="login-heading">
+	            <h2>Welcome Back!</h2>
+	            <p>Sign in to access your student dashboard.</p>
+	        </div>
+
+	        <form id="loginForm">
+
+	            <label for="email">Email Address</label>
+	            <input
+	                type="email"
+	                id="email"
+	                placeholder="Enter your registered email"
+	                required
+	            >
+
+	            <label for="password">Password</label>
+	            <input
+	                type="password"
+	                id="password"
+	                placeholder="Enter your password"
+	                required
+	            >
+
+	            <button type="submit">Sign In</button>
+
+	        </form>
+
+	        <p id="loginMessage"></p>
+			
+			<div class="register-link">
+			    <p>New student? 
+			        <a href="#" id="showRegisterBtn">Create an Account</a>
+			    </p>
+			</div>
+
+	        <div class="login-footer">
+	            Secure Student Login | Quiz Application
+	        </div>
+
+	    </div>
+
+	</div>
+
+	<!-- Student Registration Page -->
+	<div id="registerPage" style="display: none;">
+
+	    <div class="login-card">
+
+	        <div class="login-logo">🎓</div>
+
+	        <h1>QUIZ PORTAL</h1>
+
+	        <p class="login-subtitle">STUDENT REGISTRATION</p>
+
+	        <div class="login-heading">
+	            <h2>Create Account</h2>
+	            <p>Register to access your student dashboard.</p>
+	        </div>
+
+	        <form id="registerForm">
+
+	            <label for="registerName">Full Name</label>
+	            <input
+	                type="text"
+	                id="registerName"
+	                placeholder="Enter your full name"
+	                required
+	            >
+
+	            <label for="registerEmail">Email Address</label>
+	            <input
+	                type="email"
+	                id="registerEmail"
+	                placeholder="Enter your email"
+	                required
+	            >
+
+	            <label for="registerPassword">Password</label>
+	            <input
+	                type="password"
+	                id="registerPassword"
+	                placeholder="Create a password"
+	                required
+	            >
+
+	            <button type="submit">Create Account</button>
+
+	        </form>
+
+	        <p id="registerMessage"></p>
+
+	        <div class="register-link">
+	            <p>Already registered?
+	                <a href="#" id="showLoginBtn">Sign In</a>
+	            </p>
+	        </div>
+
+	    </div>
+
+	</div>
+
+    <!-- Subject Selection Page -->
+	<div id="subjectPage" style="display: none;">
+
+	    <div class="dashboard-header">
+	        <h1>Quiz Application</h1>
+	        <button id="logoutBtn" type="button">Logout</button>
+	    </div>
+
+		<!-- Subject Selection Section -->
+		<div id="subjectSelectionSection">
+
+			    <p id="welcomeMessage"></p>
+
+			    <h2>Choose Your Subject</h2>
+
+			    <div id="subjectsContainer" class="subjects-container"></div>
+
+			    <p id="selectedMessage"></p>
+
+			    <div class="history-button-container">
+			        <button id="viewHistoryBtn" type="button">
+			            My Exam History
+			        </button>
+			    </div>
+
+			    <div id="examHistorySection" style="display: none;">
+			        <h2>My Exam History</h2>
+			        <div id="examHistoryContainer"></div>
+			    </div>
+
+			</div>
+		
+			</div>
+
+	<div id="termsPage" style="display: none;">
+
+	    <div class="terms-card">
+
+	        <div class="terms-header">
+	            <h1>EXAMINATION INSTRUCTIONS</h1>
+	            <p>Please read all instructions carefully before starting your exam.</p>
+	        </div>
+
+	        <div class="exam-details">
+	            <div class="detail-item">
+	                <h3>30 Minutes</h3>
+	                <p>Exam Duration</p>
+	            </div>
+
+	            <div class="detail-item">
+	                <h3>20 Questions</h3>
+	                <p>Total Questions</p>
+	            </div>
+	        </div>
+
+	        <div class="instructions-list">
+	            <h2>Important Instructions</h2>
+
+	            <ul>
+	                <li>The examination duration is 30 minutes.</li>
+	                <li>There are 20 questions in this examination.</li>
+	                <li>Each question contains four options.</li>
+	                <li>Select only one answer for each question.</li>
+	                <li>Use Previous and Next buttons to navigate.</li>
+	                <li>Your exam will be submitted automatically when the timer reaches zero.</li>
+	                <li>Do not refresh or close the browser during the examination.</li>
+	            </ul>
+	        </div>
+
+	        <div class="terms-agreement">
+				
+				<div class="audio-monitoring-notice">
+				    <h3>Audio Monitoring Notice</h3>
+				    <p>
+				        During the examination, your microphone may detect voice
+				        or sound activity. Audio will be processed in your browser
+				        and will not be recorded or stored. Microphone permission
+				        is required only if you agree to audio monitoring.
+				    </p>
+				</div>
+				
+	            <label>
+	                <input type="checkbox" id="agreeTerms">
+					I have read and agree to follow all examination instructions,
+					including camera and microphone monitoring.
+	            </label>
+	        </div>
+
+	        <button id="continueToExam" disabled>
+	            Continue to Exam
+	        </button>
+
+	    </div>
+
+	</div>
+	
+	<!-- Exam Section -->
+	<div id="examContainer" style="display: none;">
+
+	    <div id="examTimer"></div>
+
+	    
+
+	    <div id="questionContainer"></div>
+
+	    <div class="question-navigation">
+	        <button id="previousBtn" type="button">Previous</button>
+	        <button id="nextBtn" type="button">Next</button>
+	        <button id="submitExamBtn" type="button">Submit Exam</button>
+	    </div>
+
+	</div>
+	
+	<script src="script.js"></script>
+</body>
+
+</html>
