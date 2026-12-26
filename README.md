@@ -126,3 +126,35 @@ GitHub: [bindu-akula](https://github.com/bindu-akula)
 ## License
 
 This project is developed for learning and portfolio purposes.
+
+## Application Screenshots
+
+### Welcome Page
+![Welcome Page](screenshots/welcome-page.png)
+
+### Student Login
+![Student Login](screenshots/Student-login.png)
+
+### Subject Selection
+![Subject Selection](screenshots/Subject-Selection.png)
+
+### Exam Instructions
+![Exam Instructions](screenshots/Exam-Instructions.png)
+
+### Admin Login
+![Admin Login](screenshots/Admin-login.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/Admin-Dashboard.png)
+
+### Manage Subjects
+![Manage Subjects](screenshots/Manage-Subjects.png)
+
+### Manage Exams
+![Manage Exams](screenshots/Manage-Exams.png)
+
+### Manage Questions
+![Manage Questions](screenshots/Manage-Questions.png)
+
+### Student Results
+![Student Results](screenshots/Student-Results.png)
